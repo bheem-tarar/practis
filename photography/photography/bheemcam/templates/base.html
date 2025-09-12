@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CV Photo Studio{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gold': '#d4af37',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-neutral-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold text-neutral-900">CV Photo Studio</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="{% url 'home' %}" class="text-neutral-700 hover:text-gold transition-colors">Home</a>
+                        <a href="{% url 'portfolio' %}" class="text-neutral-700 hover:text-gold transition-colors">Portfolio</a>
+                        <a href="#services" class="text-neutral-700 hover:text-gold transition-colors">Services</a>
+                        <a href="#contact" class="text-neutral-700 hover:text-gold transition-colors">Contact</a>
+                        {% if user.is_authenticated %}
+                            <span class="text-neutral-700">Welcome, {{ user.username }}!</span>
+                            <a href="{% url 'logout' %}" class="text-neutral-700 hover:text-gold transition-colors px-3 py-2 border border-neutral-300 rounded-md">Logout</a>
+                        {% else %}
+                            <a href="{% url 'login' %}" class="text-neutral-700 hover:text-gold transition-colors px-3 py-2 border border-neutral-300 rounded-md">Login</a>
+                            <a href="{% url 'signup' %}" class="bg-gold text-white hover:bg-yellow-600 transition-colors px-3 py-2 rounded-md">Sign Up</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">CV Photo Studio</h3>
+                    <p class="text-neutral-300 text-sm mb-4">
+                        Professional photography services tailored to your unique vision.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="mailto:hello@cvphoto.com" class="text-neutral-300 hover:text-gold transition-colors">
+                            hello@cvphoto.com
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <div class="flex flex-col space-y-2">
+                        <a href="{% url 'home' %}" class="text-neutral-300 hover:text-gold transition-colors text-sm">Home</a>
+                        <a href="{% url 'portfolio' %}" class="text-neutral-300 hover:text-gold transition-colors text-sm">Portfolio</a>
+                        <a href="#services" class="text-neutral-300 hover:text-gold transition-colors text-sm">Services</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <div class="flex flex-col space-y-2">
+                        <span class="text-neutral-300 text-sm">Studio Sessions</span>
+                        <span class="text-neutral-300 text-sm">Event Coverage</span>
+                        <span class="text-neutral-300 text-sm">Product Photography</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <div class="flex flex-col space-y-2">
+                        <a href="mailto:hello@cvphoto.com" class="text-neutral-300 hover:text-gold transition-colors text-sm">Contact Us</a>
+                        <a href="#privacy" class="text-neutral-300 hover:text-gold transition-colors text-sm">Privacy Policy</a>
+                        <a href="#terms" class="text-neutral-300 hover:text-gold transition-colors text-sm">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-neutral-700 text-center">
+                <p class="text-neutral-400 text-sm">
+                    © 2024 CV Photo Studio. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

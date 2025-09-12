@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}Blog - CV Photo Studio{% endblock %}
+
+{% block content %}
+<!-- Blog Header -->
+<section class="py-20 bg-gradient-to-br from-neutral-900 to-neutral-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-6">Photography Blog</h1>
+        <p class="text-xl text-neutral-200 max-w-2xl mx-auto">
+            Tips, tutorials, and behind-the-scenes stories from our photography journey
+        </p>
+    </div>
+</section>
+
+<!-- Blog Posts -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Featured Post -->
+            <div class="lg:col-span-2">
+                <article class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w2MzQ2fDB8MXxzZWFyY2h8MXx8cG9ydHJhaXQlMjBwaG90b2dyYXBoeXxlbnwxfDB8fHwxNzU1MzYyMzYxfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Portrait photography tips" class="w-full h-64 object-cover">
+                    <div class="p-8">
+                        <div class="flex items-center text-sm text-neutral-500 mb-4">
+                            <span>January 15, 2024</span>
+                            <span class="mx-2">•</span>
+                            <span>Photography Tips</span>
+                        </div>
+                        <h2 class="text-2xl font-bold text-neutral-900 mb-4">
+                            10 Essential Portrait Photography Tips for Beginners
+                        </h2>
+                        <p class="text-neutral-600 mb-6">
+                            Master the art of portrait photography with these fundamental techniques that will transform your photos from ordinary to extraordinary. Learn about lighting, composition, and connecting with your subjects.
+                        </p>
+                        <a href="#" class="text-gold font-medium hover:underline">Read More →</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-8">
+                <!-- Recent Posts -->
+                <div class="bg-neutral-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-6">Recent Posts</h3>
+                    <div class="space-y-4">
+                        <article class="flex space-x-4">
+                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w2MzQ2fDB8MXxzZWFyY2h8Mnx8d2VkZGluZyUyMHBob3RvZ3JhcGh5fGVufDF8MHx8fDE3NTUzNjIzNjF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Wedding photography" class="w-16 h-16 object-cover rounded">
+                            <div>
+                                <h4 class="font-medium text-sm">Wedding Photography Checklist</h4>
+                                <p class="text-xs text-neutral-500">January 10, 2024</p>
+                            </div>
+                        </article>
+                        
+                        <article class="flex space-x-4">
+                            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w2MzQ2fDB8MXxzZWFyY2h8M3x8cHJvZHVjdCUyMHBob3RvZ3JhcGh5fGVufDF8MHx8fDE3NTUzNjIzNjF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Product photography" class="w-16 h-16 object-cover rounded">
+                            <div>
+                                <h4 class="font-medium text-sm">Product Photography Lighting Setup</h4>
+                                <p class="text-xs text-neutral-500">January 5, 2024</p>
+                            </div>
+                        </article>
+                        
+                        <article class="flex space-x-4">
+                            <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w2MzQ2fDB8MXxzZWFyY2h8MXx8cG9ydHJhaXQlMjBwaG90b2dyYXBoeXxlbnwxfDB8fHwxNzU1MzYyMzYxfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Camera equipment" class="w-16 h-16 object-cover rounded">
+                            <div>
+                                <h4 class="font-medium text-sm">Best Camera Equipment for 2024</h4>
+                                <p class="text-xs text-neutral-500">December 28, 2023</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div class="bg-neutral-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-6">Categories</h3>
+                    <div class="space-y-2">
+                        <a href="#" class="block text-neutral-600 hover:text-gold transition-colors">Photography Tips (12)</a>
+                        <a href="#" class="block text-neutral-600 hover:text-gold transition-colors">Equipment Reviews (8)</a>
+                        <a href="#" class="block text-neutral-600 hover:text-gold transition-colors">Behind the Scenes (6)</a>
+                        <a href="#" class="block text-neutral-600 hover:text-gold transition-colors">Client Stories (4)</a>
+                        <a href="#" class="block text-neutral-600 hover:text-gold transition-colors">Tutorials (10)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- More Blog Posts -->
+        <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <article class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w2MzQ2fDB8MXxzZWFyY2h8Mnx8d2VkZGluZyUyMHBob3RvZ3JhcGh5fGVufDF8MHx8fDE3NTUzNjIzNjF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Wedding photography" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center text-sm text-neutral-500 mb-3">
+                        <span>January 8, 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>Wedding</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-neutral-900 mb-3">
+                        Complete Wedding Photography Checklist
+                    </h3>
+                    <p class="text-neutral-600 text-sm mb-4">
+                        Never miss a moment with our comprehensive wedding photography checklist covering every detail from preparation to reception.
+                    </p>
+                    <a href="#" class="text-gold font-medium hover:underline text-sm">Read More →</a>
+                </div>
+            </article>
+
+            <article class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w2MzQ2fDB8MXxzZWFyY2h8M3x8cHJvZHVjdCUyMHBob3RvZ3JhcGh5fGVufDF8MHx8fDE3NTUzNjIzNjF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Product photography" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center text-sm text-neutral-500 mb-3">
+                        <span>January 3, 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>Product</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-neutral-900 mb-3">
+                        Mastering Product Photography Lighting
+                    </h3>
+                    <p class="text-neutral-600 text-sm mb-4">
+                        Learn professional lighting techniques to make your products shine and stand out in the competitive e-commerce market.
+                    </p>
+                    <a href="#" class="text-gold font-medium hover:underline text-sm">Read More →</a>
+                </div>
+            </article>
+
+            <article class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w2MzQ2fDB8MXxzZWFyY2h8MXx8cG9ydHJhaXQlMjBwaG90b2dyYXBoeXxlbnwxfDB8fHwxNzU1MzYyMzYxfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Camera equipment" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <div class="flex items-center text-sm text-neutral-500 mb-3">
+                        <span>December 28, 2023</span>
+                        <span class="mx-2">•</span>
+                        <span>Equipment</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-neutral-900 mb-3">
+                        Best Camera Equipment for 2024
+                    </h3>
+                    <p class="text-neutral-600 text-sm mb-4">
+                        Our comprehensive review of the latest camera gear that every photographer should consider for the upcoming year.
+                    </p>
+                    <a href="#" class="text-gold font-medium hover:underline text-sm">Read More →</a>
+                </div>
+            </article>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-12 flex justify-center">
+            <nav class="flex space-x-2">
+                <a href="#" class="px-4 py-2 text-neutral-500 hover:text-gold transition-colors">Previous</a>
+                <a href="#" class="px-4 py-2 bg-gold text-neutral-900 rounded">1</a>
+                <a href="#" class="px-4 py-2 text-neutral-500 hover:text-gold transition-colors">2</a>
+                <a href="#" class="px-4 py-2 text-neutral-500 hover:text-gold transition-colors">3</a>
+                <a href="#" class="px-4 py-2 text-neutral-500 hover:text-gold transition-colors">Next</a>
+            </nav>
+        </div>
+    </div>
+</section>
+{% endblock %}

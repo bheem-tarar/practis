@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Portfolio - Bahart Godara Photography</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="antialiased text-gray-900 bg-white">
+    <!-- Navigation -->
+    <div class="flex justify-between items-center h-20 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 shadow-2xl px-6">
+        <div class="flex-shrink-0">
+            <a href="{% url 'home' %}" class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 tracking-wider uppercase">Bahart Godara</a>
+        </div>
+        
+        <div class="hidden md:block">
+            <ul class="flex space-x-10">
+                <li><a href="{% url 'home' %}" class="text-neutral-300 hover:text-amber-400 px-4 py-3 text-sm font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-amber-400">Home</a></li>
+                <li><a href="{% url 'about' %}" class="text-neutral-300 hover:text-amber-400 px-4 py-3 text-sm font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-amber-400">About</a></li>
+                <li><a href="{% url 'portfolio' %}" class="text-amber-400 px-4 py-3 text-sm font-semibold border-b-2 border-amber-400">Portfolio</a></li>
+                <li><a href="{% url 'services' %}" class="text-neutral-300 hover:text-amber-400 px-4 py-3 text-sm font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-amber-400">Services</a></li>
+                <li><a href="{% url 'testimonials' %}" class="text-neutral-300 hover:text-amber-400 px-4 py-3 text-sm font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-amber-400">Testimonials</a></li>
+                <li><a href="{% url 'contact' %}" class="text-neutral-300 hover:text-amber-400 px-4 py-3 text-sm font-semibold transition-all duration-300 border-b-2 border-transparent hover:border-amber-400">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Video Carousel Section -->
+    <section class="py-20 bg-neutral-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Video Portfolio</h2>
+                <p class="mt-4 text-lg text-neutral-300 max-w-2xl mx-auto">
+                    Watch our photography sessions in action
+                </p>
+            </div>
+            
+            <!-- Video Carousel -->
+            <div class="relative" id="videoCarousel">
+                <div class="overflow-hidden rounded-lg">
+                    <div class="flex transition-transform duration-500 ease-in-out" id="carouselTrack">
+                        {% for item in galleries %}
+                            {% if item.video %}
+                            <div class="w-full flex-shrink-0">
+                                <video class="w-full h-96 object-cover rounded-lg" controls muted volume="0.5">
+                                    <source src="{{ item.video.url }}" type="video/mp4">
+                                    <source src="{{ item.video.url }}" type="video/webm">
+                                    <source src="{{ item.video.url }}" type="video/ogg">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <div class="text-center mt-4">
+                                    <h3 class="text-xl font-semibold text-white">{{ item.title }}</h3>
+                                    <p class="text-neutral-300">{{ item.description }}</p>
+                                </div>
+                            </div>
+                            {% endif %}
+                        {% empty %}
+                            <div class="w-full text-center text-white">
+                                <p>No videos available. Upload videos via admin panel.</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Carousel Controls -->
+                <button onclick="prevVideo()" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-3 rounded-full hover:bg-black/70 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                
+                <button onclick="nextVideo()" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-3 rounded-full hover:bg-black/70 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+                
+                <!-- Dots Indicator -->
+                <div class="flex justify-center mt-6 space-x-2" id="carouselDots">
+                    <!-- Dots will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-neutral-900">Photo Portfolio</h2>
+                <p class="mt-4 text-lg text-neutral-600 max-w-2xl mx-auto">
+                    Exceptional moments captured with precision and artistry
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for item in galleries %}
+                    {% if item.image %}
+                    <div class="group relative overflow-hidden rounded-lg shadow-lg">
+                        <img src="{{ item.image.url }}" alt="{{ item.title }}" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <h3 class="font-semibold">{{ item.title }}</h3>
+                                <p class="text-sm">{{ item.description|truncatewords:10 }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% empty %}
+                    <p class="text-center text-gray-600 col-span-3">No portfolio items found.</p>
+                {% endfor %}
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="{% url 'contact' %}" class="bg-[#d4af37] text-neutral-900 px-8 py-3 rounded-md font-medium hover:bg-opacity-90 transition-colors">
+                    Book Your Session
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentVideoIndex = 0;
+        const videos = document.querySelectorAll('#carouselTrack > div');
+        const totalVideos = videos.length;
+        
+        function updateCarousel() {
+            const track = document.getElementById('carouselTrack');
+            track.style.transform = `translateX(-${currentVideoIndex * 100}%)`;
+            
+            // Update dots
+            const dots = document.querySelectorAll('.carousel-dot');
+            dots.forEach((dot, index) => {
+                if (index === currentVideoIndex) {
+                    dot.classList.add('bg-amber-400');
+                    dot.classList.remove('bg-gray-400');
+                } else {
+                    dot.classList.add('bg-gray-400');
+                    dot.classList.remove('bg-amber-400');
+                }
+            });
+        }
+        
+        function nextVideo() {
+            if (totalVideos > 0) {
+                currentVideoIndex = (currentVideoIndex + 1) % totalVideos;
+                updateCarousel();
+            }
+        }
+        
+        function prevVideo() {
+            if (totalVideos > 0) {
+                currentVideoIndex = (currentVideoIndex - 1 + totalVideos) % totalVideos;
+                updateCarousel();
+            }
+        }
+        
+        function goToVideo(index) {
+            currentVideoIndex = index;
+            updateCarousel();
+        }
+        
+        // Generate dots
+        document.addEventListener('DOMContentLoaded', function() {
+            const dotsContainer = document.getElementById('carouselDots');
+            for (let i = 0; i < totalVideos; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot w-3 h-3 rounded-full transition-colors';
+                dot.onclick = () => goToVideo(i);
+                dotsContainer.appendChild(dot);
+            }
+            updateCarousel();
+            
+            // Set initial volume for all videos
+            const allVideos = document.querySelectorAll('video');
+            allVideos.forEach(video => {
+                video.volume = 0.5; // Set volume to 50%
+                video.muted = false; // Ensure not muted
+            });
+            
+            // Auto-play carousel
+            if (totalVideos > 1) {
+                setInterval(nextVideo, 10000); // Change video every 10 seconds
+            }
+        });
+    </script>
+</body>
+</html>
